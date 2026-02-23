@@ -154,8 +154,14 @@ def generate_3d_data(n_samples=1000):
     return X, Y
 
 if __name__ == '__main__':
-    X_raw, Y_raw = generate_3d_data(1000)    
+    #X_raw, Y_raw = generate_3d_data(1000)    
+    
+    #注意此处在本地文件所在文件夹中创建了__init__.py文件才可调用
+    from read import DataLoad
 
+    data_loader = DataLoad()
+    X_raw, Y_raw = data_loader.load()
+    
     #进行数据处理
     scaler_X = StandardScaler()
     scaler_Y = StandardScaler()    
@@ -219,4 +225,5 @@ if __name__ == '__main__':
     plt.grid(True)
 
     plt.tight_layout()
+
     plt.show()
